@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About & Contact — Prabhakar</title>
+  <meta name="description" content="Learn about the artist — background, style, mediums. Reach out via WhatsApp, Instagram, or email." />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ── About Section ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 64px;
+      align-items: start;
+      margin-top: 48px;
+    }
+
+    .artist-photo-wrap {
+      position: sticky;
+      top: 88px;
+    }
+
+    .artist-photo {
+      width: 100%;
+      aspect-ratio: 3/4;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--tan);
+      border: 2px solid var(--border);
+    }
+
+    .artist-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .artist-photo-placeholder {
+      width: 100%; height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-size: 4rem;
+      color: var(--muted);
+      background: linear-gradient(135deg, var(--tan), var(--cream));
+    }
+    .artist-photo-placeholder span {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .artist-badges {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+  
+    .about-content h2 {
+      margin-bottom: 8px;
+    }
+
+    .artist-subtitle {
+      font-family: 'Caveat', cursive;
+      font-size: 1.4rem;
+      color: var(--rust);
+      margin-bottom: 24px;
+    }
+
+    .about-bio {
+      font-size: 1rem;
+      color: var(--charcoal);
+      line-height: 1.85;
+    }
+    .about-bio p { margin-bottom: 18px; }
+
+    .mediums-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 32px 0;
+    }
+
+    .medium-card {
+      background: var(--cream);
+      border: 1px solid var(--tan);
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+    }
+    .medium-card .icon { font-size: 1.8rem; margin-bottom: 6px; }
+    .medium-card h4 { font-size: 0.9rem; }
+    .medium-card p { font-size: 0.75rem; color: var(--muted); margin-top: 3px; }
+
+    /* ── Stats Strip ── */
+    .stats-strip {
+      display: flex;
+      gap: 0;
+      background: var(--warm-white);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-top: 40px;
+    }
+    .strip-stat {
+      flex: 1;
+      padding: 20px;
+      text-align: center;
+      border-right: 1px solid var(--border);
+    }
+    .strip-stat:last-child { border-right: none; }
+    .strip-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--rust);
+    }
+    .strip-lbl { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 3px; }
+
+    /* ── Contact Section ── */
+    .contact-section { background: var(--cream); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 48px;
+    }
+
+    .contact-card {
+      background: var(--warm-white);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .contact-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+    }
+    .contact-icon {
+      font-size: 2.4rem;
+      margin-bottom: 12px;
+    }
+    .contact-card h4 { margin-bottom: 6px; }
+    .contact-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+    .contact-card .contact-value {
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    /* ── FAQ ── */
+    .faq-list { margin-top: 48px; max-width: 720px; }
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+    }
+    .faq-q {
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      user-select: none;
+    }
+    .faq-q .chevron {
+      font-size: 1.2rem;
+      transition: transform 0.3s;
+      flex-shrink: 0;
+    }
+    .faq-item.open .chevron { transform: rotate(180deg); }
+    .faq-a {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.7;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.3s;
+    }
+    .faq-item.open .faq-a {
+      max-height: 300px;
+      padding-top: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .artist-photo-wrap { position: static; }
+      .artist-photo { max-height: 400px; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .mediums-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .stats-strip { flex-direction: column; }
+      .strip-stat { border-right: none; border-bottom: 1px solid var(--border); }
+      .strip-stat:last-child { border-bottom: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navbar ── -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo">Memory<span>Book</span></a>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="order.html">Order</a></li>
+          <li><a href="about.html">About & Contact</a></li>
+          <li><a href="order.html" class="btn-nav">Commission Now</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Page Hero ── -->
+  <div class="page-hero">
+    <div class="container">
+      <p class="section-label">The Artist</p>
+      <h1>About & Contact</h1>
+    </div>
+  </div>
+
+  <!-- ── About ── -->
+  <section>
+    <div class="container">
+      <div class="about-grid">
+
+        <!-- Photo Column -->
+        <div class="artist-photo-wrap">
+          <div class="artist-photo">
+            <img src="images/profile.jpeg" alt="Artist portrait"
+              onerror="this.parentElement.innerHTML='<div class=artist-photo-placeholder>👤<span>Add profile.jpg</span></div>'" />
+          </div>
+          <div class="artist-badges" style="margin-top:16px;">
+            <span class="tag">✏️ Sketching</span>
+            <span class="tag">🎨 Painting</span>
+            <span class="tag">📍 Hyderabad</span>
+            <span class="tag">🚚 Ships Pan-India</span>
+          </div>
+          <div class="stats-strip" style="margin-top:20px;">
+            <div class="strip-stat">
+              <div class="strip-num">5+</div>
+              <div class="strip-lbl">Years</div>
+            </div>
+            <div class="strip-stat">
+              <div class="strip-num">150+</div>
+              <div class="strip-lbl">Pieces</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bio Column -->
+        <div class="about-content">
+          <p class="section-label">My Story</p>
+          <!--
+            EDIT: Replace "Artist Name" with the real name.
+            Update the bio paragraphs to match the real story.
+          -->
+          <h2>Hi, I'm Prabhakar</h2>
+          <div class="artist-subtitle">Portraitist & Illustrator from Hyderabad</div>
+
+          <div class="about-bio">
+            <p>
+              I've been drawing since age 16. What started as childhood doodles
+              in school notebooks grew into a deep passion for capturing human faces and emotions
+              through art. After years of practising on my own, I turned that passion into a
+              full-time commission practice.
+            </p>
+            <p>
+              Every face I draw is a story — a relationship, a memory, a milestone. Whether it's
+              a bride and groom captured in graphite, a child's first portrait, or a family
+              reunited on paper, I pour the same care into every commission, big or small.
+            </p>
+            <p>
+              I work primarily in pencil and graphite for sketches, and watercolour or acrylic
+              for paintings. I'm based in Hyderabad and ship artworks across India via courier.
+            </p>
+          </div>
+
+          <!-- Mediums -->
+          <h3 style="margin-bottom:20px;">What I Work In</h3>
+          <div class="mediums-grid">
+            <div class="medium-card">
+              <div class="icon">✏️</div>
+              <h4>Pencil</h4>
+              <p>HB–8B graphite</p>
+            </div>
+            <div class="medium-card">
+              <div class="icon">🖌️</div>
+              <h4>Acrylic/Oil</h4>
+              <p>Canvas & paper</p>
+            </div>
+          </div>
+
+          <a href="order.html" class="btn btn-primary">Commission Your Portrait →</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="ink-divider"></div>
+
+  <!-- ── Contact ── -->
+  <section class="contact-section">
+    <div class="container">
+      <p class="section-label">Get in Touch</p>
+      <h2>Let's Talk</h2>
+      <p style="color:var(--muted);max-width:480px;margin-top:10px;">
+        Have questions before ordering? Want to discuss a custom idea?
+        Reach out via any of these channels.
+      </p>
+
+      <div class="contact-grid">
+
+        <!-- WhatsApp -->
+        <div class="contact-card">
+          <div class="contact-icon">💬</div>
+          <h4>WhatsApp</h4>
+          <p>Quickest way to reach me. Usually respond within a few hours.</p>
+          <span class="contact-value">+91 7893038771</span>
+          <a href="https://wa.me/7893038771" target="_blank" class="btn btn-primary">
+            Chat on WhatsApp
+          </a>
+        </div>
+
+        <!-- Instagram -->
+        <div class="contact-card">
+          <div class="contact-icon">📸</div>
+          <h4>Instagram</h4>
+          <p>Follow for process videos, new work, and behind-the-scenes content.</p>
+          <span class="contact-value">memory_book18</span>
+          <a href="https://instagram.com/memory_book18" target="_blank" class="btn btn-outline">
+            Follow on Instagram
+          </a>
+        </div>
+
+        <!-- Email -->
+        <div class="contact-card">
+          <div class="contact-icon">✉️</div>
+          <h4>Email</h4>
+          <p>For detailed project briefs, bulk orders, or formal inquiries.</p>
+          <span class="contact-value">prabhamutyala1518@gmail.com</span>
+          <a href="mailto:your@email.com" class="btn btn-ghost">
+            Send an Email
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="ink-divider"></div>
+
+  <!-- ── FAQ ── -->
+  <section>
+    <div class="container">
+      <p class="section-label">FAQ</p>
+      <h2>Common Questions</h2>
+
+      <div class="faq-list">
+
+        <div class="faq-item">
+          <div class="faq-q">
+            How long does a commission take?
+            <span class="chevron">▾</span>
+          </div>
+          <div class="faq-a">
+            Sketches typically take 3–4 business days from the date of advance payment confirmation.
+            Paintings take 8–10 business days. Complex compositions or multiple persons may take
+            slightly longer — I'll let you know in advance.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">
+            What kind of reference photo do you need?
+            <span class="chevron">▾</span>
+          </div>
+          <div class="faq-a">
+            A clear, well-lit photo where the face(s) are visible. Natural lighting works best.
+            Avoid blurry or heavily filtered photos. The better the reference, the more detailed
+            and accurate the artwork will be.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">
+            Can I request revisions?
+            <span class="chevron">▾</span>
+          </div>
+          <div class="faq-a">
+            Yes! I share a progress photo before completing the artwork. At that stage you can
+            request minor adjustments (likeness, shading intensity, etc.). Major changes to pose
+            or composition after work has begun may incur additional charges.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">
+            How does delivery work?
+            <span class="chevron">▾</span>
+          </div>
+          <div class="faq-a">
+            Artworks are securely rolled or flat-packed and shipped via courier (DTDC/Delhivery/BlueDart).
+            You collect from your nearest courier branch — I'll send the tracking ID to your WhatsApp.
+            Hyderabad customers can also choose self-pickup at no delivery charge.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">
+            Is the advance refundable?
+            <span class="chevron">▾</span>
+          </div>
+          <div class="faq-a">
+            The 50% advance is non-refundable once work has begun, as it covers my time and materials.
+            If you cancel before I start, I'll refund the advance in full. If there's a genuine issue
+            with the quality of the delivered artwork, I'll redo it at no extra cost.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">
+            Can I order for someone else as a gift?
+            <span class="chevron">▾</span>
+          </div>
+          <div class="faq-a">
+            Absolutely! Many of my commissions are gifts. Just mention it in the special instructions
+            and I can arrange gift-appropriate packaging. I won't include any invoice inside the parcel.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">Memory<span style="color:var(--tan)">Book</span></a>
+          <p>Custom hand-drawn portraits from Hyderabad.<br>Carved with love, delivered across India.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Pages</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="order.html">Order</a></li>
+            <li><a href="about.html">About & Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <ul>
+            <!-- EDIT: Update these links -->
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">WhatsApp</a></li>
+            <li><a href="#">Email</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 Prabhakar. All rights reserved.</span>
+        <span>Hyderabad, India ✦ Ships Pan-India</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // ── FAQ Accordion ──
+    document.querySelectorAll('.faq-q').forEach(q => {
+      q.addEventListener('click', () => {
+        const item = q.parentElement;
+        const wasOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+        if (!wasOpen) item.classList.add('open');
+      });
+    });
+  </script>
+</body>
+</html>

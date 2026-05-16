@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MemoryBook — Custom Sketches & Paintings</title>
+  <meta name="description" content="Custom hand-drawn sketches and paintings from Hyderabad. Portraits, couple art, family illustrations. Order online." />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ── Reveal Animation ── */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.revealed { opacity: 1; transform: none; }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      background: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 70% 40%, rgba(192,98,42,0.08) 0%, transparent 60%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='1' fill='rgba(26,18,8,0.04)'/%3E%3C/svg%3E");
+    }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 60px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: var(--rust);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      color: var(--ink);
+      margin-bottom: 20px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--rust);
+    }
+    .hero-desc {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 460px;
+      line-height: 1.75;
+      margin-bottom: 36px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+    }
+    
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--rust);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ── Hero Art Grid ── */
+    .hero-art {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .art-tile {
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      position: relative;
+      background: var(--tan);
+    }
+    .art-tile:first-child {
+      grid-row: span 2;
+      aspect-ratio: unset;
+    }
+    .art-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .art-tile:hover img { transform: scale(1.05); }
+    .art-tile-label {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background: rgba(26,18,8,0.6);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+
+    /* ── Placeholder art tile (for images not yet added) ── */
+    .art-tile-placeholder {
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, var(--tan) 0%, var(--cream) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 2rem;
+    }
+    .art-tile-placeholder span { font-size: 0.75rem; font-weight: 600; letter-spacing: 1px; }
+
+    /* ── Services Preview Section ── */
+    .services { background: var(--paper); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-top: 48px;
+    }
+    .service-card {
+      background: var(--warm-white);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+    }
+    .service-img {
+      height: 280px;
+      background: var(--tan);
+      position: relative;
+      overflow: hidden;
+    }
+    .service-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.5s;
+    }
+    .service-card:hover .service-img img { transform: scale(1.08); }
+    .service-img-placeholder {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 10px;
+      font-size: 3rem; color: var(--muted);
+    }
+    .service-img-placeholder span { font-size: 0.8rem; font-weight: 600; }
+    .service-body { padding: 24px; }
+    .service-icon { font-size: 1.8rem; margin-bottom: 10px; }
+    .service-body h3 { margin-bottom: 8px; }
+    .service-body p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 16px; }
+    .service-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--rust);
+    }
+
+    /* ── Process Section ── */
+    .process { background: var(--cream); }
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .process-step { text-align: center; }
+    .step-num {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--rust);
+      color: #fff;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+    .process-step h4 { margin-bottom: 6px; }
+    .process-step p { font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+
+    /* ── CTA Banner ── */
+    .cta-section {
+      background: var(--charcoal);
+      color: var(--cream);
+      text-align: center;
+      padding: 80px 0;
+    }
+    .cta-section h2 { color: #fff; margin-bottom: 16px; }
+    .cta-section p { color: var(--muted); max-width: 480px; margin: 0 auto 32px; font-size: 1rem; }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-art { display: none; }
+      .services-grid { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .hero-stats { gap: 20px; }
+      .process-steps { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navbar ── -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo">Memory<span>Book</span></a>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="order.html">Order</a></li>
+          <li><a href="about.html">About & Contact</a></li>
+          <li><a href="order.html" class="btn-nav">Commission Now</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Hero ── -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <span class="hero-tag">✦ Available for Commissions</span>
+          <h1>Every Face Tells<br>a <em>Story.</em><br>Let Me Draw Yours.</h1>
+          <p class="hero-desc">
+            Custom hand-crafted sketches and paintings from Hyderabad.
+            Portraits, couples, families — brought to life with ink and colour.
+          </p>
+          <div class="hero-actions">
+            <a href="order.html" class="btn btn-primary">Commission a Piece</a>
+            <a href="gallery.html" class="btn btn-outline">View Gallery</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <div class="stat-number">100+</div>
+              <div class="stat-label">Commissions Done</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">4 Days</div>
+              <div class="stat-label">Avg Turnaround</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Art Grid -->
+        <div class="hero-art">
+          <div class="art-tile">
+            <img src="images/sketch-3.jpeg" alt="Sketch artwork"
+              onerror="this.parentElement.innerHTML='<div class=art-tile-placeholder>✏️<span>Your Art Here</span></div>'" />
+            <div class="art-tile-label">Sketch</div>
+          </div>
+          <div class="art-tile">
+            <img src="images/painting-1.jpeg" alt="Painting artwork"
+              onerror="this.parentElement.innerHTML='<div class=art-tile-placeholder>🎨<span>Your Art Here</span></div>'" />
+            <div class="art-tile-label">Painting</div>
+          </div>
+          <div class="art-tile">
+            <img src="images/sketch-2.jpeg" alt="Sketch artwork"
+              onerror="this.parentElement.innerHTML='<div class=art-tile-placeholder>✏️<span>Your Art Here</span></div>'" />
+            <div class="art-tile-label">Portrait</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Services ── -->
+  <section class="services">
+    <div class="container">
+      <p class="section-label">What I Create</p>
+      <h2>Choose Your Style</h2>
+      <div class="services-grid reveal">
+        <!-- Sketching -->
+        <div class="service-card" onclick="window.location='order.html?type=sketching'">
+          <div class="service-img">
+            <img src="images/gallery/sketch-cover.jpg" alt="Sketching"
+              onerror="this.parentElement.innerHTML='<div class=service-img-placeholder>✏️<span>SKETCHING</span></div>'" />
+          </div>
+          <div class="service-body">
+            <div class="service-icon">✏️</div>
+            <h3>Pencil Sketching</h3>
+            <p>Detailed graphite portraits that capture personality and emotion. Perfect for gifts, memories, and anniversaries.</p>
+            <div class="service-price">From ₹1,000</div>
+            <a href="order.html?type=sketching" class="btn btn-primary" style="margin-top:16px;">Order a Sketch</a>
+          </div>
+        </div>
+
+        <!-- Painting -->
+        <div class="service-card" onclick="window.location='order.html?type=painting'">
+          <div class="service-img">
+            <img src="images/gallery/painting-cover.jpg" alt="Painting"
+              onerror="this.parentElement.innerHTML='<div class=service-img-placeholder>🎨<span>PAINTING</span></div>'" />
+          </div>
+          <div class="service-body">
+            <div class="service-icon">🎨</div>
+            <h3>Painting</h3>
+            <p>Vibrant, full-colour portraits in watercolour or acrylic. A timeless keepsake that looks stunning framed.</p>
+            <div class="service-price">Pricing on request</div>
+            <a href="order.html?type=painting" class="btn btn-primary" style="margin-top:16px;">Order a Painting</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ink-divider"></div>
+
+  <!-- ── How it Works ── -->
+  <section class="process">
+    <div class="container">
+      <p class="section-label">How It Works</p>
+      <h2>Simple as 1-2-3-4</h2>
+      <div class="process-steps reveal">
+        <div class="process-step">
+          <div class="step-num">1</div>
+          <h4>Configure</h4>
+          <p>Choose your art type, size, number of people, and delivery zone.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">2</div>
+          <h4>Upload Photo</h4>
+          <p>Share a clear reference photo — the better the photo, the better the art.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">3</div>
+          <h4>Pay 50% Advance</h4>
+          <p>Scan the UPI QR and upload your payment screenshot to confirm.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">4</div>
+          <h4>Receive Your Art</h4>
+          <p>Delivered via courier to your nearest branch, or collect locally in Hyderabad.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA ── -->
+  <section class="cta-section">
+    <div class="container reveal">
+      <h2>Ready to Commission<br>Something Beautiful?</h2>
+      <p>Sketches typically take 5–7 days. Paintings 10–15 days. Every piece is made with care, just for you.</p>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+        <a href="order.html" class="btn btn-primary">Place an Order</a>
+        <a href="gallery.html" class="btn" style="background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.2);">View Gallery First</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">Memory<span style="color:var(--tan)">Book</span></a>
+          <p>Custom hand-drawn portraits from Hyderabad.<br>Made with love, delivered across India.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Pages</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="order.html">Order</a></li>
+            <li><a href="about.html">About & Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">WhatsApp</a></li>
+            <li><a href="#">Email</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 Prabhakar. All rights reserved.</span>
+        <span>Hyderabad, India ✦ Ships Pan-India</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
